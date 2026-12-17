@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM | لتصميم وإنشاء المواقع الإلكترونية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #001f3f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(168, 85, 247, 0.4);
+            top: -50px;
+            right: -50px;
+        }
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(56, 189, 248, 0.35);
+            bottom: -80px;
+            left: -80px;
+            animation-delay: -5s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 40px) scale(1.2); }
+        }
+        .top-bar {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+        .lang-wrapper {
+            position: relative;
+        }
+        .translate-btn {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 64px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+        .translate-btn:hover {
+            background: rgba(56, 189, 248, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(56, 189, 248, 0.35);
+        }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 52px;
+            right: 0;
+            width: 310px;
+            max-height: 390px;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            padding: 12px;
+            z-index: 50;
+            animation: dropIn 0.25s ease;
+        }
+        body[dir="ltr"] .lang-dropdown {
+            right: auto;
+            left: 0;
+        }
+        .lang-dropdown.open {
+            display: block;
+        }
+        @keyframes dropIn {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .lang-search {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(30, 41, 59, 0.9);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .lang-search:focus {
+            border-color: #ec4899;
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.35);
+        }
+        .lang-list {
+            max-height: 295px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .lang-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .lang-list::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.5);
+            border-radius: 10px;
+        }
+        .lang-item {
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #e2e8f0;
+            transition: all 0.2s;
+        }
+        .lang-item:hover, .lang-item.active {
+            background: linear-gradient(90deg, rgba(2, 132, 199, 0.45), rgba(124, 58, 237, 0.45));
+            color: #ffffff;
+            transform: translateX(-3px);
+        }
+        body[dir="ltr"] .lang-item:hover, body[dir="ltr"] .lang-item.active {
+            transform: translateX(3px);
+        }
+        .lang-code {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #38bdf8;
+            font-weight: bold;
+        }
+        .translate-status {
+            font-size: 12px;
+            color: #38bdf8;
+            padding: 6px 4px 2px;
+            text-align: center;
+            min-height: 22px;
+        }
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+            width: 100%;
+            max-width: 720px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .hidden-screen {
+            display: none;
+        }
+        .intro-brand {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            animation: pulseText 4s infinite alternate;
+        }
+        .intro-headline {
+            text-align: center;
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+        .intro-lead {
+            text-align: center;
+            color: #cbd5e1;
+            line-height: 1.75;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        .intro-section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            margin-top: 18px;
+        }
+        .intro-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 18px;
+        }
+        .intro-list li {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 11px 15px;
+            border-radius: 12px;
+            color: #e2e8f0;
+            font-size: 15px;
+            line-height: 1.5;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .intro-list li:hover {
+            transform: translateX(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        body[dir="ltr"] .intro-list li:hover {
+            transform: translateX(4px);
+        }
+        .intro-tagline {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            color: #f472b6;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+        .intro-cta {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            text-align: center;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 800;
+            animation: pulseText 4s infinite alternate;
+        }
+        @keyframes pulseText {
+            0% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.6)); }
+        }
+        p.subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+            transition: transform 0.3s;
+        }
+        .form-group:focus-within {
+            transform: translateX(-5px);
+        }
+        body[dir="ltr"] .form-group:focus-within {
+            transform: translateX(5px);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.7);
+            color: #ffffff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+            background: rgba(15, 23, 42, 0.95);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 220px;
+        }
+        .counter {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #38bdf8;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+            border-radius: 10px;
+            transition: width 0.2s ease;
+        }
+        .action-btn {
+            position: relative;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #0284c7, #7c3aed, #db2777);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+        }
+        .action-btn:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.5);
+        }
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+        .action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="top-bar">
+        <div class="lang-wrapper" id="langWrapper">
+            <button type="button" class="translate-btn" id="translateBtn">
+                <span id="currentLangLabel">ع</span>
+            </button>
+            <div class="lang-dropdown" id="langDropdown">
+                <input type="text" class="lang-search" id="langSearch" placeholder="ابحث عن لغة (مثال English او فرنسية او de)...">
+                <div class="lang-list" id="langList"></div>
+                <div class="translate-status" id="translateStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="introScreen">
+        <div class="intro-brand" id="introBrand">RM | لتصميم وإنشاء المواقع الإلكترونية 🌐</div>
+        <div class="intro-headline" id="introHeadline">حوّل فكرتك إلى موقع إلكتروني احترافي مع RM!</div>
+        <p class="intro-lead" id="introLead">نقدم خدمة تصميم وإنشاء المواقع الإلكترونية بمظهر عصري واحترافي، مع الاهتمام بأدق التفاصيل لتقديم تجربة استخدام مميزة تناسب نشاطك التجاري أو مشروعك الخاص.</p>
+
+        <div class="intro-section-title" id="introFeaturesTitle">مميزات الخدمة:</div>
+        <ul class="intro-list">
+            <li id="feat1">تصميم احترافي وعصري.</li>
+            <li id="feat2">واجهة سهلة الاستخدام.</li>
+            <li id="feat3">متوافق مع الجوال والكمبيوتر.</li>
+            <li id="feat4">تصميم حسب هوية مشروعك وألوانك.</li>
+            <li id="feat5">صفحات وأقسام حسب احتياجاتك.</li>
+            <li id="feat6">الاهتمام بسرعة الموقع وتنظيمه.</li>
+            <li id="feat7">إمكانية التعديل والتخصيص حسب الطلب.</li>
+        </ul>
+
+        <div class="intro-section-title" id="introPricesTitle">💶 الأسعار:</div>
+        <ul class="intro-list">
+            <li id="price1">السعر الأساسي يبدأ من 120€.</li>
+            <li id="price2">المشاريع المخصصة يتم تحديد سعرها حسب الطلب وحجم العمل.</li>
+        </ul>
+
+        <div class="intro-tagline" id="introTagline">RM — فكرتك تستحق موقعاً يليق بها.</div>
+        <p class="intro-cta" id="introCta">للطلب والاستفسار تواصل معنا وابدأ رحلتك الرقمية اليوم!</p>
+
+        <button type="button" class="action-btn" id="enterMainBtn">دخول الصفحة الرئيسية</button>
+    </div>
+
+    <div class="container hidden-screen" id="mainScreen">
+        <h1 id="pageTitle">صمم موقعك حسب وصفك</h1>
+        <p class="subtitle" id="pageSubtitle">اكتب تفاصيل موقعك كاملة وراح نبرمجه لك باعلى احترافية</p>
+
+        <form id="orderForm" action="https://formsubmit.co/official18williamyt@gmail.com" method="POST">
+            
+            <input type="hidden" name="_subject" value="طلب تصميم موقع جديد من العميل">
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="form-group">
+                <label for="customerName" id="labelName">اسمك الكامل</label>
+                <input type="text" id="customerName" name="اسم_الزبون" placeholder="مثال محمد العتيبي" required>
+            </div>
+
+            <div class="form-group">
+                <label for="siteName" id="labelSite">اسم الموقع المطلوب</label>
+                <input type="text" id="siteName" name="اسم_الموقع" placeholder="مثال متجر النخبة" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail" id="labelEmail">بريدك الالكتروني</label>
+                <input type="email" id="customerEmail" name="الايميل" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="siteDescription" id="labelDesc">وصف الموقع المطلوب بالتفصيل</label>
+                <textarea id="siteDescription" name="وصف_الموقع" placeholder="اكتب كل تفاصيل وصفحات ومميزات الموقع هنا..." required></textarea>
+                <div id="charCounter" class="counter">عدد الاحرف الحالية 0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="action-btn" id="submitBtn">ارسال طلب تصميم الموقع</button>
+        </form>
+    </div>
+
+    <script>
+        const soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, vol = 0.08) {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playClickSound() {
+            playTone(600, 'sine', 0.08, 0.06);
+        }
+
+        function playTypeSound() {
+            const randomFreq = 400 + Math.random() * 150;
+            playTone(randomFreq, 'triangle', 0.04, 0.03);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15, 0.08);
+            setTimeout(() => playTone(659.25, 'sine', 0.15, 0.08), 120);
+            setTimeout(() => playTone(783.99, 'sine', 0.3, 0.08), 240);
+        }
+
+        function playErrorSound() {
+            playTone(180, 'sawtooth', 0.2, 0.07);
+            setTimeout(() => playTone(150, 'sawtooth', 0.25, 0.07), 150);
+        }
+
+        const introScreen = document.getElementById('introScreen');
+        const mainScreen = document.getElementById('mainScreen');
+        const enterMainBtn = document.getElementById('enterMainBtn');
+
+        enterMainBtn.addEventListener('mouseenter', () => {
+            playTone(480, 'sine', 0.06, 0.03);
+        });
+
+        enterMainBtn.addEventListener('click', () => {
+            playSuccessSound();
+            introScreen.classList.add('hidden-screen');
+            mainScreen.classList.remove('hidden-screen');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', playClickSound);
+            input.addEventListener('keydown', (e) => {
+                if (e.key.length === 1 || e.key === 'Backspace') {
+                    playTypeSound();
+                }
+            });
+        });
+
+        const textarea = document.getElementById('siteDescription');
+        const counter = document.getElementById('charCounter');
+        const progressFill = document.getElementById('progressFill');
+        const form = document.getElementById('orderForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        let counterTemplate = 'عدد الاحرف الحالية {current}';
+
+        function refreshCounterText() {
+            const length = textarea.value.length;
+            counter.textContent = counterTemplate.replace('{current}', length);
+            const percent = Math.min((length / 1000) * 100, 100);
+            progressFill.style.width = percent + '%';
+        }
+
+        textarea.addEventListener('input', refreshCounterText);
+
+        submitBtn.addEventListener('mouseenter', () => {
+            playTone(480, 'sine', 0.06, 0.03);
+        });
+
+        form.addEventListener('submit', function() {
+            playSuccessSound();
+        });
+
+        const worldLanguages = [
+            { code: 'ar', api: 'ar', ar: 'العربية', en: 'Arabic', short: 'ع' },
+            { code: 'en', api: 'en', ar: 'الإنجليزية', en: 'English', short: 'EN' },
+            { code: 'de', api: 'de', ar: 'الألمانية', en: 'German', short: 'DE' },
+            { code: 'fr', api: 'fr', ar: 'الفرنسية', en: 'French', short: 'FR' },
+            { code: 'es', api: 'es', ar: 'الإسبانية', en: 'Spanish', short: 'ES' },
+            { code: 'tr', api: 'tr', ar: 'التركية', en: 'Turkish', short: 'TR' },
+            { code: 'ru', api: 'ru', ar: 'الروسية', en: 'Russian', short: 'RU' },
+            { code: 'zh-CN', api: 'zh-CN', ar: 'الصينية المبسطة', en: 'Chinese Simplified', short: 'ZH' },
+            { code: 'zh-TW', api: 'zh-TW', ar: 'الصينية التقليدية', en: 'Chinese Traditional', short: 'TW' },
+            { code: 'ja', api: 'ja', ar: 'اليابانية', en: 'Japanese', short: 'JA' },
+            { code: 'ko', api: 'ko', ar: 'الكورية', en: 'Korean', short: 'KO' },
+            { code: 'it', api: 'it', ar: 'الإيطالية', en: 'Italian', short: 'IT' },
+            { code: 'pt', api: 'pt', ar: 'البرتغالية', en: 'Portuguese', short: 'PT' },
+            { code: 'nl', api: 'nl', ar: 'الهولندية', en: 'Dutch', short: 'NL' },
+            { code: 'hi', api: 'hi', ar: 'الهندية', en: 'Hindi', short: 'HI' },
+            { code: 'ur', api: 'ur', ar: 'الأردية', en: 'Urdu', short: 'UR' },
+            { code: 'fa', api: 'fa', ar: 'الفارسية', en: 'Persian', short: 'FA' },
+            { code: 'id', api: 'id', ar: 'الإندونيسية', en: 'Indonesian', short: 'ID' },
+            { code: 'ms', api: 'ms', ar: 'الملايوية', en: 'Malay', short: 'MS' },
+            { code: 'sv', api: 'sv', ar: 'السويدية', en: 'Swedish', short: 'SV' },
+            { code: 'no', api: 'no', ar: 'النرويجية', en: 'Norwegian', short: 'NO' },
+            { code: 'da', api: 'da', ar: 'الدنماركية', en: 'Danish', short: 'DA' },
+            { code: 'fi', api: 'fi', ar: 'الفنلندية', en: 'Finnish', short: 'FI' },
+            { code: 'pl', api: 'pl', ar: 'البولندية', en: 'Polish', short: 'PL' },
+            { code: 'uk', api: 'uk', ar: 'الأوكرانية', en: 'Ukrainian', short: 'UK' },
+            { code: 'el', api: 'el', ar: 'اليونانية', en: 'Greek', short: 'EL' },
+            { code: 'he', api: 'he', ar: 'العبرية', en: 'Hebrew', short: 'HE' },
+            { code: 'th', api: 'th', ar: 'التايلاندية', en: 'Thai', short: 'TH' },
+            { code: 'vi', api: 'vi', ar: 'الفيتنامية', en: 'Vietnamese', short: 'VI' },
+            { code: 'bn', api: 'bn', ar: 'البنغالية', en: 'Bengali', short: 'BN' },
+            { code: 'ta', api: 'ta', ar: 'التاميلية', en: 'Tamil', short: 'TA' },
+            { code: 'te', api: 'te', ar: 'التيلوغوية', en: 'Telugu', short: 'TE' },
+            { code: 'mr', api: 'mr', ar: 'الماراثية', en: 'Marathi', short: 'MR' },
+            { code: 'sw', api: 'sw', ar: 'السواحيلية', en: 'Swahili', short: 'SW' },
+            { code: 'am', api: 'am', ar: 'الأمهرية', en: 'Amharic', short: 'AM' },
+            { code: 'ku', api: 'ku', ar: 'الكردية', en: 'Kurdish', short: 'KU' },
+            { code: 'ro', api: 'ro', ar: 'الرومانية', en: 'Romanian', short: 'RO' },
+            { code: 'hu', api: 'hu', ar: 'المجرية', en: 'Hungarian', short: 'HU' },
+            { code: 'cs', api: 'cs', ar: 'التشيكية', en: 'Czech', short: 'CS' },
+            { code: 'sk', api: 'sk', ar: 'السلوفاكية', en: 'Slovak', short: 'SK' },
+            { code: 'bg', api: 'bg', ar: 'البلغارية', en: 'Bulgarian', short: 'BG' },
+            { code: 'hr', api: 'hr', ar: 'الكرواتية', en: 'Croatian', short: 'HR' },
+            { code: 'sr', api: 'sr', ar: 'الصربية', en: 'Serbian', short: 'SR' },
+            { code: 'bs', api: 'bs', ar: 'البوسنية', en: 'Bosnian', short: 'BS' },
+            { code: 'sq', api: 'sq', ar: 'الألبانية', en: 'Albanian', short: 'SQ' },
+            { code: 'az', api: 'az', ar: 'الأذربيجانية', en: 'Azerbaijani', short: 'AZ' },
+            { code: 'uz', api: 'uz', ar: 'الأوزبكية', en: 'Uzbek', short: 'UZ' },
+            { code: 'kk', api: 'kk', ar: 'الكازاخستانية', en: 'Kazakh', short: 'KK' },
+            { code: 'ka', api: 'ka', ar: 'الجورجية', en: 'Georgian', short: 'KA' },
+            { code: 'hy', api: 'hy', ar: 'الأرمنية', en: 'Armenian', short: 'HY' },
+            { code: 'fil', api: 'tl', ar: 'الفلبينية', en: 'Filipino', short: 'FIL' },
+            { code: 'af', api: 'af', ar: 'الأفريقانية', en: 'Afrikaans', short: 'AF' },
+            { code: 'zu', api: 'zu', ar: 'الزولو', en: 'Zulu', short: 'ZU' },
+            { code: 'ha', api: 'ha', ar: 'الهوسا', en: 'Hausa', short: 'HA' },
+            { code: 'yo', api: 'yo', ar: 'اليوروبا', en: 'Yoruba', short: 'YO' },
+            { code: 'ig', api: 'ig', ar: 'الإيغبو', en: 'Igbo', short: 'IG' },
+            { code: 'so', api: 'so', ar: 'الصومالية', en: 'Somali', short: 'SO' },
+            { code: 'mt', api: 'mt', ar: 'المالطية', en: 'Maltese', short: 'MT' },
+            { code: 'is', api: 'is', ar: 'الأيسلندية', en: 'Icelandic', short: 'IS' },
+            { code: 'ga', api: 'ga', ar: 'الأيرلندية', en: 'Irish', short: 'GA' },
+            { code: 'cy', api: 'cy', ar: 'الويلزية', en: 'Welsh', short: 'CY' },
+            { code: 'eu', api: 'eu', ar: 'الباسكية', en: 'Basque', short: 'EU' },
+            { code: 'ca', api: 'ca', ar: 'الكتالونية', en: 'Catalan', short: 'CA' },
+            { code: 'gl', api: 'gl', ar: 'الجاليكية', en: 'Galician', short: 'GL' },
+            { code: 'lt', api: 'lt', ar: 'الليتوانية', en: 'Lithuanian', short: 'LT' },
+            { code: 'lv', api: 'lv', ar: 'اللاتفية', en: 'Latvian', short: 'LV' },
+            { code: 'et', api: 'et', ar: 'الإستونية', en: 'Estonian', short: 'ET' },
+            { code: 'sl', api: 'sl', ar: 'السلوفينية', en: 'Slovenian', short: 'SL' },
+            { code: 'mk', api: 'mk', ar: 'المقدونية', en: 'Macedonian', short: 'MK' },
+            { code: 'mn', api: 'mn', ar: 'المنغولية', en: 'Mongolian', short: 'MN' },
+            { code: 'ne', api: 'ne', ar: 'النيبالية', en: 'Nepali', short: 'NE' },
+            { code: 'si', api: 'si', ar: 'السنهالية', en: 'Sinhala', short: 'SI' },
+            { code: 'km', api: 'km', ar: 'الخميرية', en: 'Khmer', short: 'KM' },
+            { code: 'lo', api: 'lo', ar: 'اللاوية', en: 'Lao', short: 'LO' },
+            { code: 'my', api: 'my', ar: 'البورمية', en: 'Burmese', short: 'MY' },
+            { code: 'ps', api: 'ps', ar: 'الباشتو', en: 'Pashto', short: 'PS' },
+            { code: 'sd', api: 'sd', ar: 'السندية', en: 'Sindhi', short: 'SD' },
+            { code: 'jv', api: 'jv', ar: 'الجاوية', en: 'Javanese', short: 'JV' },
+            { code: 'su', api: 'su', ar: 'السوندانية', en: 'Sundanese', short: 'SU' },
+            { code: 'mg', api: 'mg', ar: 'الملغاشية', en: 'Malagasy', short: 'MG' },
+            { code: 'mi', api: 'mi', ar: 'الماورية', en: 'Maori', short: 'MI' },
+            { code: 'eo', api: 'eo', ar: 'الإسبرانتو', en: 'Esperanto', short: 'EO' },
+            { code: 'la', api: 'la', ar: 'اللاتينية', en: 'Latin', short: 'LA' },
+            { code: 'yi', api: 'yi', ar: 'اليديشية', en: 'Yiddish', short: 'YI' },
+            { code: 'lb', api: 'lb', ar: 'اللوكسمبورغية', en: 'Luxembourgish', short: 'LB' },
+            { code: 'be', api: 'be', ar: 'البيلاروسية', en: 'Belarusian', short: 'BE' },
+            { code: 'ky', api: 'ky', ar: 'القيرغيزية', en: 'Kyrgyz', short: 'KY' },
+            { code: 'tg', api: 'tg', ar: 'الطاجيكية', en: 'Tajik', short: 'TG' },
+            { code: 'tt', api: 'tt', ar: 'التتارية', en: 'Tatar', short: 'TT' },
+            { code: 'ug', api: 'ug', ar: 'الأويغورية', en: 'Uyghur', short: 'UG' },
+            { code: 'pa', api: 'pa', ar: 'البنجابية', en: 'Punjabi', short: 'PA' },
+            { code: 'gu', api: 'gu', ar: 'الغوجاراتية', en: 'Gujarati', short: 'GU' },
+            { code: 'kn', api: 'kn', ar: 'الكانادا', en: 'Kannada', short: 'KN' },
+            { code: 'ml', api: 'ml', ar: 'المالايالامية', en: 'Malayalam', short: 'ML' },
+            { code: 'or', api: 'or', ar: 'الأوديا', en: 'Odia', short: 'OR' },
+            { code: 'as', api: 'as', ar: 'الآسامية', en: 'Assamese', short: 'AS' },
+            { code: 'ht', api: 'ht', ar: 'الكريولية الهايتية', en: 'Haitian Creole', short: 'HT' },
+            { code: 'gd', api: 'gd', ar: 'الغيلية الاسكتلندية', en: 'Scottish Gaelic', short: 'GD' },
+            { code: 'ceb', api: 'ceb', ar: 'السيبوانية', en: 'Cebuano', short: 'CEB' },
+            { code: 'ny', api: 'ny', ar: 'الشيشوا', en: 'Chichewa', short: 'NY' },
+            { code: 'sn', api: 'sn', ar: 'الشونا', en: 'Shona', short: 'SN' },
+            { code: 'st', api: 'st', ar: 'السوتو الجنوبية', en: 'Southern Sotho', short: 'ST' },
+            { code: 'xh', api: 'xh', ar: 'الخوسا', en: 'Xhosa', short: 'XH' },
+            { code: 'rw', api: 'rw', ar: 'الكينيارواندا', en: 'Kinyarwanda', short: 'RW' },
+            { code: 'lg', api: 'lg', ar: 'اللوغندية', en: 'Luganda', short: 'LG' },
+            { code: 'sm', api: 'sm', ar: 'الساموية', en: 'Samoan', short: 'SM' }
+        ];
+
+        const rtlCodes = ['ar', 'he', 'fa', 'ur', 'ku', 'ps', 'sd', 'yi', 'ug'];
+
+        const orderedKeys = [
+            'introBrand',
+            'introHeadline',
+            'introLead',
+            'introFeaturesTitle',
+            'feat1',
+            'feat2',
+            'feat3',
+            'feat4',
+            'feat5',
+            'feat6',
+            'feat7',
+            'introPricesTitle',
+            'price1',
+            'price2',
+            'introTagline',
+            'introCta',
+            'enterMainBtn',
+            'pageTitle',
+            'pageSubtitle',
+            'labelName',
+            'placeholderName',
+            'labelSite',
+            'placeholderSite',
+            'labelEmail',
+            'placeholderEmail',
+            'labelDesc',
+            'placeholderDesc',
+            'counterTpl',
+            'submitBtn',
+            'searchPlaceholder',
+            'translatedOk'
+        ];
+
+        const baseStrings = {
+            introBrand: 'RM | لتصميم وإنشاء المواقع الإلكترونية 🌐',
+            introHeadline: 'حوّل فكرتك إلى موقع إلكتروني احترافي مع RM!',
+            introLead: 'نقدم خدمة تصميم وإنشاء المواقع الإلكترونية بمظهر عصري واحترافي، مع الاهتمام بأدق التفاصيل لتقديم تجربة استخدام مميزة تناسب نشاطك التجاري أو مشروعك الخاص.',
+            introFeaturesTitle: 'مميزات الخدمة:',
+            feat1: 'تصميم احترافي وعصري.',
+            feat2: 'واجهة سهلة الاستخدام.',
+            feat3: 'متوافق مع الجوال والكمبيوتر.',
+            feat4: 'تصميم حسب هوية مشروعك وألوانك.',
+            feat5: 'صفحات وأقسام حسب احتياجاتك.',
+            feat6: 'الاهتمام بسرعة الموقع وتنظيمه.',
+            feat7: 'إمكانية التعديل والتخصيص حسب الطلب.',
+            introPricesTitle: '💶 الأسعار:',
+            price1: 'السعر الأساسي يبدأ من 120€.',
+            price2: 'المشاريع المخصصة يتم تحديد سعرها حسب الطلب وحجم العمل.',
+            introTagline: 'RM — فكرتك تستحق موقعاً يليق بها.',
+            introCta: 'للطلب والاستفسار تواصل معنا وابدأ رحلتك الرقمية اليوم!',
+            enterMainBtn: 'دخول الصفحة الرئيسية',
+            pageTitle: 'صمم موقعك حسب وصفك',
+            pageSubtitle: 'اكتب تفاصيل موقعك كاملة وراح نبرمجه لك باعلى احترافية',
+            labelName: 'اسمك الكامل',
+            placeholderName: 'مثال محمد العتيبي',
+            labelSite: 'اسم الموقع المطلوب',
+            placeholderSite: 'مثال متجر النخبة',
+            labelEmail: 'بريدك الالكتروني',
+            placeholderEmail: 'example@gmail.com',
+            labelDesc: 'وصف الموقع المطلوب بالتفصيل',
+            placeholderDesc: 'اكتب كل تفاصيل وصفحات ومميزات الموقع هنا...',
+            counterTpl: 'عدد الاحرف الحالية {current}',
+            submitBtn: 'ارسال طلب تصميم الموقع',
+            searchPlaceholder: 'ابحث عن لغة (مثال English او فرنسية او de)...',
+            translatedOk: 'تمت الترجمة بنجاح'
+        };
+
+        const quickPresets = {
+            en: {
+                introBrand: 'RM | Website Design & Creation 🌐',
+                introHeadline: 'Turn Your Idea Into a Professional Website with RM!',
+                introLead: 'We provide website design and creation services with a modern and professional look, paying attention to the finest details to deliver a distinct user experience tailored to your business or personal project.',
+                introFeaturesTitle: 'Service Features:',
+                feat1: 'Professional and modern design.',
+                feat2: 'Easy-to-use interface.',
+                feat3: 'Compatible with mobile and desktop.',
+                feat4: 'Designed according to your project identity and colors.',
+                feat5: 'Pages and sections tailored to your needs.',
+                feat6: 'Focus on website speed and organization.',
+                feat7: 'Ability to edit and customize on demand.',
+                introPricesTitle: '💶 Pricing:',
+                price1: 'Base price starts from 120€.',
+                price2: 'Custom projects are priced according to request and workload.',
+                introTagline: 'RM — Your idea deserves a website that fits it.',
+                introCta: 'For orders and inquiries contact us and start your digital journey today!',
+                enterMainBtn: 'Enter Main Page',
+                pageTitle: 'Design Your Website By Description',
+                pageSubtitle: 'Write your full website details and we will code it professionally',
+                labelName: 'Full Name',
+                placeholderName: 'Example: John Smith',
+                labelSite: 'Desired Website Name',
+                placeholderSite: 'Example: Elite Store',
+                labelEmail: 'Email Address',
+                placeholderEmail: 'example@gmail.com',
+                labelDesc: 'Detailed Website Description',
+                placeholderDesc: 'Write all pages, details, and features here...',
+                counterTpl: 'Current characters: {current}',
+                submitBtn: 'Submit Website Request',
+                searchPlaceholder: 'Search language (e.g. Arabic, German, fr)...',
+                translatedOk: 'Translated successfully'
+            }
+        };
+
+        const translateBtn = document.getElementById('translateBtn');
+        const langDropdown = document.getElementById('langDropdown');
+        const langSearch = document.getElementById('langSearch');
+        const langList = document.getElementById('langList');
+        const currentLangLabel = document.getElementById('currentLangLabel');
+        const translateStatus = document.getElementById('translateStatus');
+
+        let activeLangCode = 'ar';
+        const translationCache = {
+            ar: { ...baseStrings },
+            en: { ...quickPresets.en }
+        };
+
+        function renderLangList(filter = '') {
+            const q = filter.trim().toLowerCase();
+            langList.innerHTML = '';
+
+            const filtered = worldLanguages.filter(lang =>
+                lang.ar.toLowerCase().includes(q) ||
+                lang.en.toLowerCase().includes(q) ||
+                lang.code.toLowerCase().includes(q) ||
+                lang.short.toLowerCase().includes(q)
+            );
+
+            filtered.forEach(lang => {
+                const item = document.createElement('div');
+                item.className = 'lang-item' + (lang.code === activeLangCode ? ' active' : '');
+                item.innerHTML = `<span>${lang.ar} - ${lang.en}</span><span class="lang-code">${lang.short}</span>`;
+                item.addEventListener('click', () => {
+                    playClickSound();
+                    selectLanguage(lang);
+                });
+                langList.appendChild(item);
+            });
+        }
+
+        async function translateChunkViaMyMemory(texts, targetApiLang) {
+            const joined = texts.join('\n||\n');
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(joined)}&langpair=ar|${encodeURIComponent(targetApiLang)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('MyMemory chunk failed');
+            const data = await res.json();
+            const translated = data && data.responseData && data.responseData.translatedText;
+            if (!translated) throw new Error('Empty MyMemory chunk');
+            const parts = translated.split(/\s*\|\|\s*/);
+            return parts.length === texts.length ? parts : null;
+        }
+
+        async function translateSingleViaMyMemory(text, targetApiLang) {
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|${encodeURIComponent(targetApiLang)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('Single MyMemory failed');
+            const data = await res.json();
+            return (data && data.responseData && data.responseData.translatedText) || text;
+        }
+
+        async function translateViaLibre(texts, targetApiLang) {
+            const shortLang = targetApiLang.split('-')[0];
+            const res = await fetch('https://libretranslate.de/translate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    q: texts,
+                    source: 'ar',
+                    target: shortLang,
+                    format: 'text'
+                })
+            });
+            if (!res.ok) throw new Error('Libre failed');
+            const data = await res.json();
+            if (Array.isArray(data.translatedText) && data.translatedText.length === texts.length) {
+                return data.translatedText;
+            }
+            throw new Error('Invalid Libre response');
+        }
+
+        async function fetchTranslations(targetApiLang) {
+            const sourceTexts = orderedKeys.map(k => baseStrings[k]);
+            const chunkSize = 8;
+            const merged = [];
+            let allBatchSucceeded = true;
+
+            for (let i = 0; i < sourceTexts.length; i += chunkSize) {
+                const slice = sourceTexts.slice(i, i + chunkSize);
+                try {
+                    const part = await translateChunkViaMyMemory(slice, targetApiLang);
+                    if (part) {
+                        merged.push(...part);
+                    } else {
+                        allBatchSucceeded = false;
+                        break;
+                    }
+                } catch (_) {
+                    allBatchSucceeded = false;
+                    break;
+                }
+            }
+
+            if (allBatchSucceeded && merged.length === sourceTexts.length) {
+                const obj = {};
+                orderedKeys.forEach((k, idx) => {
+                    obj[k] = merged[idx] || baseStrings[k];
+                });
+                return obj;
+            }
+
+            try {
+                const singleResults = await Promise.all(
+                    sourceTexts.map(t => translateSingleViaMyMemory(t, targetApiLang))
+                );
+                const obj = {};
+                orderedKeys.forEach((k, idx) => {
+                    obj[k] = singleResults[idx] || baseStrings[k];
+                });
+                return obj;
+            } catch (_) {}
+
+            const libreResults = await translateViaLibre(sourceTexts, targetApiLang);
+            const obj = {};
+            orderedKeys.forEach((k, idx) => {
+                obj[k] = libreResults[idx] || baseStrings[k];
+            });
+            return obj;
+        }
+
+        function applyTranslations(bundle, langCode) {
+            const isRtl = rtlCodes.includes(langCode);
+            document.documentElement.lang = langCode;
+            document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+            document.body.dir = isRtl ? 'rtl' : 'ltr';
+
+            document.getElementById('introBrand').textContent = bundle.introBrand;
+            document.getElementById('introHeadline').textContent = bundle.introHeadline;
+            document.getElementById('introLead').textContent = bundle.introLead;
+            document.getElementById('introFeaturesTitle').textContent = bundle.introFeaturesTitle;
+            document.getElementById('feat1').textContent = bundle.feat1;
+            document.getElementById('feat2').textContent = bundle.feat2;
+            document.getElementById('feat3').textContent = bundle.feat3;
+            document.getElementById('feat4').textContent = bundle.feat4;
+            document.getElementById('feat5').textContent = bundle.feat5;
+            document.getElementById('feat6').textContent = bundle.feat6;
+            document.getElementById('feat7').textContent = bundle.feat7;
+            document.getElementById('introPricesTitle').textContent = bundle.introPricesTitle;
+            document.getElementById('price1').textContent = bundle.price1;
+            document.getElementById('price2').textContent = bundle.price2;
+            document.getElementById('introTagline').textContent = bundle.introTagline;
+            document.getElementById('introCta').textContent = bundle.introCta;
+            enterMainBtn.textContent = bundle.enterMainBtn;
+
+            document.getElementById('pageTitle').textContent = bundle.pageTitle;
+            document.getElementById('pageSubtitle').textContent = bundle.pageSubtitle;
+            document.getElementById('labelName').textContent = bundle.labelName;
+            document.getElementById('customerName').placeholder = bundle.placeholderName;
+            document.getElementById('labelSite').textContent = bundle.labelSite;
+            document.getElementById('siteName').placeholder = bundle.placeholderSite;
+            document.getElementById('labelEmail').textContent = bundle.labelEmail;
+            document.getElementById('customerEmail').placeholder = bundle.placeholderEmail;
+            document.getElementById('labelDesc').textContent = bundle.labelDesc;
+            document.getElementById('siteDescription').placeholder = bundle.placeholderDesc;
+            submitBtn.textContent = bundle.submitBtn;
+            langSearch.placeholder = bundle.searchPlaceholder;
+
+            counterTemplate = bundle.counterTpl.includes('{current}')
+                ? bundle.counterTpl
+                : baseStrings.counterTpl;
+            refreshCounterText();
+        }
+
+        async function selectLanguage(lang) {
+            activeLangCode = lang.code;
+            currentLangLabel.textContent = lang.short;
+            renderLangList(langSearch.value);
+
+            if (translationCache[lang.code]) {
+                applyTranslations(translationCache[lang.code], lang.code);
+                translateStatus.textContent = translationCache[lang.code].translatedOk;
+                playSuccessSound();
+                setTimeout(() => {
+                    langDropdown.classList.remove('open');
+                }, 250);
+                return;
+            }
+
+            translateStatus.textContent = 'جاري الترجمة...';
+
+            try {
+                const built = await fetchTranslations(lang.api);
+                translationCache[lang.code] = built;
+                applyTranslations(built, lang.code);
+                translateStatus.textContent = built.translatedOk;
+                playSuccessSound();
+                setTimeout(() => {
+                    langDropdown.classList.remove('open');
+                }, 300);
+            } catch (err) {
+                translateStatus.textContent = 'تعذر الاتصال بخدمة الترجمة';
+                playErrorSound();
+            }
+        }
+
+        translateBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playClickSound();
+            langDropdown.classList.toggle('open');
+            if (langDropdown.classList.contains('open')) {
+                setTimeout(() => langSearch.focus(), 50);
+            }
+        });
+
+        langSearch.addEventListener('input', () => {
+            playTypeSound();
+            renderLangList(langSearch.value);
+        });
+
+        langDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        document.addEventListener('click', () => {
+            langDropdown.classList.remove('open');
+        });
+
+        renderLangList();
+    </script>
+
+</body>
+</html>
